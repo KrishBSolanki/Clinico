@@ -1,0 +1,10 @@
+{
+  "name": "clinic_hub",
+  "private": true,
+  "description": "Builds the Clinic Hub SPA during `bench build --app clinic_hub`",
+  "scripts": {
+    "postinstall": "cd frontend && yarn install",
+    "dev": "cd frontend && yarn dev",
+    "build": "cd frontend && yarn install --frozen-lockfile=false && yarn build"
+  }
+}

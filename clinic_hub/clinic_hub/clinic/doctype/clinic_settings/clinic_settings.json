@@ -1,0 +1,383 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-26 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_acc",
+  "default_company",
+  "default_price_list",
+  "default_income_account",
+  "default_receivable_account",
+  "cb_acc",
+  "default_cost_center",
+  "default_warehouse",
+  "service_item_group",
+  "customer_group",
+  "territory",
+  "supplier_group",
+  "sb_bill",
+  "invoice_trigger",
+  "submit_invoice",
+  "refund_mode",
+  "cb_bill",
+  "late_cancellation_fee",
+  "cancellation_fee_service",
+  "no_show_fee",
+  "sb_appt",
+  "cancellation_window_hours",
+  "no_show_policy",
+  "no_show_grace_minutes",
+  "allow_overbooking",
+  "cb_appt",
+  "reminder_lead_hours",
+  "token_reset_time",
+  "patient_dedupe_rule",
+  "public_booking_limit_per_hour",
+  "sb_mod",
+  "enable_pharmacy",
+  "enable_lab",
+  "enable_packages",
+  "cb_mod",
+  "enable_video",
+  "video_link_template",
+  "enable_portal",
+  "enable_public_booking",
+  "sb_pay",
+  "payout_item",
+  "payout_expense_account",
+  "cb_pay",
+  "payout_payable_account",
+  "payout_salary_component",
+  "low_stock_threshold",
+  "near_expiry_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_acc",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_price_list",
+   "fieldtype": "Link",
+   "label": "Default Price List",
+   "options": "Price List"
+  },
+  {
+   "fieldname": "default_income_account",
+   "fieldtype": "Link",
+   "label": "Default Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "default_receivable_account",
+   "fieldtype": "Link",
+   "label": "Default Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_acc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_cost_center",
+   "fieldtype": "Link",
+   "label": "Default Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "service_item_group",
+   "fieldtype": "Link",
+   "label": "Service Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "supplier_group",
+   "fieldtype": "Link",
+   "label": "Supplier Group",
+   "options": "Supplier Group"
+  },
+  {
+   "fieldname": "sb_bill",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "default": "On Completed",
+   "fieldname": "invoice_trigger",
+   "fieldtype": "Select",
+   "label": "Invoice Trigger",
+   "options": "On Completed\nOn Checked In\nManual"
+  },
+  {
+   "fieldname": "submit_invoice",
+   "fieldtype": "Check",
+   "label": "Submit invoices automatically"
+  },
+  {
+   "default": "Credit Note",
+   "fieldname": "refund_mode",
+   "fieldtype": "Select",
+   "label": "Refund Mode",
+   "options": "Credit Note\nCancel Invoice"
+  },
+  {
+   "fieldname": "cb_bill",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "late_cancellation_fee",
+   "fieldtype": "Currency",
+   "label": "Late Cancellation Fee"
+  },
+  {
+   "fieldname": "cancellation_fee_service",
+   "fieldtype": "Link",
+   "label": "Cancellation Fee Service",
+   "options": "Clinic Service"
+  },
+  {
+   "fieldname": "no_show_fee",
+   "fieldtype": "Currency",
+   "label": "No Show Fee"
+  },
+  {
+   "fieldname": "sb_appt",
+   "fieldtype": "Section Break",
+   "label": "Appointments"
+  },
+  {
+   "default": "4",
+   "fieldname": "cancellation_window_hours",
+   "fieldtype": "Int",
+   "label": "Cancellation Window Hours"
+  },
+  {
+   "default": "Mark Only",
+   "fieldname": "no_show_policy",
+   "fieldtype": "Select",
+   "label": "No Show Policy",
+   "options": "Mark Only\nMark and Charge"
+  },
+  {
+   "default": "30",
+   "fieldname": "no_show_grace_minutes",
+   "fieldtype": "Int",
+   "label": "No Show Grace Minutes"
+  },
+  {
+   "fieldname": "allow_overbooking",
+   "fieldtype": "Check",
+   "label": "Allow Overbooking"
+  },
+  {
+   "fieldname": "cb_appt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "24,2",
+   "description": "Comma separated hours before appointment",
+   "fieldname": "reminder_lead_hours",
+   "fieldtype": "Data",
+   "label": "Reminder Lead Hours"
+  },
+  {
+   "default": "00:00:00",
+   "fieldname": "token_reset_time",
+   "fieldtype": "Time",
+   "label": "Token Reset Time"
+  },
+  {
+   "default": "Mobile + Date of Birth",
+   "fieldname": "patient_dedupe_rule",
+   "fieldtype": "Select",
+   "label": "Patient Dedupe Rule",
+   "options": "Mobile + Date of Birth\nMobile\nNone"
+  },
+  {
+   "default": "10",
+   "fieldname": "public_booking_limit_per_hour",
+   "fieldtype": "Int",
+   "label": "Public Booking Limit Per Hour"
+  },
+  {
+   "fieldname": "sb_mod",
+   "fieldtype": "Section Break",
+   "label": "Enabled Modules"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_pharmacy",
+   "fieldtype": "Check",
+   "label": "Enable Pharmacy"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_lab",
+   "fieldtype": "Check",
+   "label": "Enable Lab"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_packages",
+   "fieldtype": "Check",
+   "label": "Enable Packages"
+  },
+  {
+   "fieldname": "cb_mod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_video",
+   "fieldtype": "Check",
+   "label": "Enable Video"
+  },
+  {
+   "default": "https://meet.jit.si/clinic-{name}",
+   "depends_on": "enable_video",
+   "fieldname": "video_link_template",
+   "fieldtype": "Data",
+   "label": "Video Link Template"
+  },
+  {
+   "fieldname": "enable_portal",
+   "fieldtype": "Check",
+   "label": "Enable Portal"
+  },
+  {
+   "fieldname": "enable_public_booking",
+   "fieldtype": "Check",
+   "label": "Enable Public Booking"
+  },
+  {
+   "fieldname": "sb_pay",
+   "fieldtype": "Section Break",
+   "label": "Practitioner Payouts"
+  },
+  {
+   "fieldname": "payout_item",
+   "fieldtype": "Link",
+   "label": "Payout Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "payout_expense_account",
+   "fieldtype": "Link",
+   "label": "Payout Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_pay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payout_payable_account",
+   "fieldtype": "Link",
+   "label": "Payout Payable Account",
+   "options": "Account"
+  },
+  {
+   "description": "Salary Component used for Additional Salary when HRMS is installed",
+   "fieldname": "payout_salary_component",
+   "fieldtype": "Data",
+   "label": "Payout Salary Component"
+  },
+  {
+   "default": "10",
+   "fieldname": "low_stock_threshold",
+   "fieldtype": "Float",
+   "label": "Low Stock Threshold"
+  },
+  {
+   "default": "30",
+   "fieldname": "near_expiry_days",
+   "fieldtype": "Int",
+   "label": "Near Expiry Days"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic",
+ "name": "Clinic Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Clinic Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Receptionist"
+  },
+  {
+   "read": 1,
+   "role": "Doctor"
+  },
+  {
+   "read": 1,
+   "role": "Nurse"
+  },
+  {
+   "read": 1,
+   "role": "Clinic Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Lab Technician"
+  },
+  {
+   "read": 1,
+   "role": "Pharmacist"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

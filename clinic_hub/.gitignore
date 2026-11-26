@@ -1,0 +1,13 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+__pycache__
+node_modules
+frontend/node_modules
+frontend/test-results
+frontend/playwright-report
+clinic_hub/public/frontend
+clinic_hub/www/clinic.html
+.ruff_cache
+.pytest_cache

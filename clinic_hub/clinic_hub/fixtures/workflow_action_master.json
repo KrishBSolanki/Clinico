@@ -1,0 +1,44 @@
+[
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Confirm",
+  "workflow_action_name": "Confirm",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Check In",
+  "workflow_action_name": "Check In",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Start Consultation",
+  "workflow_action_name": "Start Consultation",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Complete",
+  "workflow_action_name": "Complete",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Cancel",
+  "workflow_action_name": "Cancel",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Mark No Show",
+  "workflow_action_name": "Mark No Show",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow Action Master",
+  "name": "Reopen",
+  "workflow_action_name": "Reopen",
+  "modified": "2026-11-26 10:00:00.000000"
+ }
+]

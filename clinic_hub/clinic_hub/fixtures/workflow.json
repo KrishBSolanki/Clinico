@@ -1,0 +1,451 @@
+[
+ {
+  "doctype": "Workflow",
+  "name": "Clinic Appointment Workflow",
+  "workflow_name": "Clinic Appointment Workflow",
+  "document_type": "Clinic Appointment",
+  "workflow_state_field": "status",
+  "is_active": 1,
+  "override_status": 1,
+  "send_email_alert": 0,
+  "modified": "2026-11-26 10:00:00.000000",
+  "states": [
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Scheduled",
+    "doc_status": "0",
+    "allow_edit": "Receptionist",
+    "idx": 1
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Scheduled",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 2
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Confirmed",
+    "doc_status": "0",
+    "allow_edit": "Receptionist",
+    "idx": 3
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Confirmed",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 4
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Checked In",
+    "doc_status": "0",
+    "allow_edit": "Receptionist",
+    "idx": 5
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Checked In",
+    "doc_status": "0",
+    "allow_edit": "Nurse",
+    "idx": 6
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Checked In",
+    "doc_status": "0",
+    "allow_edit": "Doctor",
+    "idx": 7
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Checked In",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 8
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "In Consultation",
+    "doc_status": "0",
+    "allow_edit": "Doctor",
+    "idx": 9
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "In Consultation",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 10
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Completed",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 11
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "Cancelled",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 12
+   },
+   {
+    "doctype": "Workflow Document State",
+    "parentfield": "states",
+    "state": "No Show",
+    "doc_status": "0",
+    "allow_edit": "Clinic Admin",
+    "idx": 13
+   }
+  ],
+  "transitions": [
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 1,
+    "state": "Scheduled",
+    "action": "Confirm",
+    "next_state": "Confirmed",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 2,
+    "state": "Scheduled",
+    "action": "Confirm",
+    "next_state": "Confirmed",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 3,
+    "state": "Scheduled",
+    "action": "Confirm",
+    "next_state": "Confirmed",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 4,
+    "state": "Scheduled",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 5,
+    "state": "Scheduled",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Nurse",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 6,
+    "state": "Scheduled",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 7,
+    "state": "Confirmed",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 8,
+    "state": "Confirmed",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Nurse",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 9,
+    "state": "Confirmed",
+    "action": "Check In",
+    "next_state": "Checked In",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 10,
+    "state": "Checked In",
+    "action": "Start Consultation",
+    "next_state": "In Consultation",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 11,
+    "state": "Checked In",
+    "action": "Start Consultation",
+    "next_state": "In Consultation",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 12,
+    "state": "Checked In",
+    "action": "Complete",
+    "next_state": "Completed",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 13,
+    "state": "Checked In",
+    "action": "Complete",
+    "next_state": "Completed",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 14,
+    "state": "In Consultation",
+    "action": "Complete",
+    "next_state": "Completed",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 15,
+    "state": "In Consultation",
+    "action": "Complete",
+    "next_state": "Completed",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 16,
+    "state": "Scheduled",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 17,
+    "state": "Scheduled",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 18,
+    "state": "Scheduled",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 19,
+    "state": "Scheduled",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Portal User",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 20,
+    "state": "Confirmed",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 21,
+    "state": "Confirmed",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 22,
+    "state": "Confirmed",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 23,
+    "state": "Confirmed",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Portal User",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 24,
+    "state": "Checked In",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 25,
+    "state": "Checked In",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 26,
+    "state": "Checked In",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Doctor",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 27,
+    "state": "Checked In",
+    "action": "Cancel",
+    "next_state": "Cancelled",
+    "allowed": "Clinic Portal User",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 28,
+    "state": "Scheduled",
+    "action": "Mark No Show",
+    "next_state": "No Show",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 29,
+    "state": "Scheduled",
+    "action": "Mark No Show",
+    "next_state": "No Show",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 30,
+    "state": "Confirmed",
+    "action": "Mark No Show",
+    "next_state": "No Show",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 31,
+    "state": "Confirmed",
+    "action": "Mark No Show",
+    "next_state": "No Show",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 32,
+    "state": "No Show",
+    "action": "Reopen",
+    "next_state": "Scheduled",
+    "allowed": "Clinic Admin",
+    "allow_self_approval": 1
+   },
+   {
+    "doctype": "Workflow Transition",
+    "parentfield": "transitions",
+    "idx": 33,
+    "state": "No Show",
+    "action": "Reopen",
+    "next_state": "Scheduled",
+    "allowed": "Receptionist",
+    "allow_self_approval": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,83 @@
+[
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Booking",
+  "subject": "Your appointment request {{ doc.name }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }},</p><p>Your appointment with {{ doc.practitioner_name }} is booked for <b>{{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}</b>.</p><p>Reference: {{ doc.name }}</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }},</p><p>Your appointment with {{ doc.practitioner_name }} is booked for <b>{{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}</b>.</p><p>Reference: {{ doc.name }}</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Confirmation",
+  "subject": "Appointment confirmed: {{ frappe.utils.format_date(doc.appointment_date) }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }},</p><p>Your appointment {{ doc.name }} with {{ doc.practitioner_name }} on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }} is confirmed.</p>{% if doc.video_link %}<p>Join online: {{ doc.video_link }}</p>{% endif %}<p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }},</p><p>Your appointment {{ doc.name }} with {{ doc.practitioner_name }} on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }} is confirmed.</p>{% if doc.video_link %}<p>Join online: {{ doc.video_link }}</p>{% endif %}<p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Reminder",
+  "subject": "Reminder: appointment at {{ (doc.start_time|string)[:5] }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, this is a reminder of your appointment with {{ doc.practitioner_name }} on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}.</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, this is a reminder of your appointment with {{ doc.practitioner_name }} on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}.</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Reschedule",
+  "subject": "Appointment moved to {{ frappe.utils.format_date(doc.appointment_date) }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, your appointment {{ doc.name }} is now on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}.</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, your appointment {{ doc.name }} is now on {{ frappe.utils.format_date(doc.appointment_date) }} at {{ (doc.start_time|string)[:5] }}.</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Cancellation",
+  "subject": "Appointment {{ doc.name }} cancelled",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, your appointment on {{ frappe.utils.format_date(doc.appointment_date) }} has been cancelled.</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, your appointment on {{ frappe.utils.format_date(doc.appointment_date) }} has been cancelled.</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Invoice",
+  "subject": "Invoice {{ doc.name }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, your invoice {{ doc.name }} for {{ doc.get_formatted('grand_total') }} is ready. Outstanding: {{ doc.get_formatted('outstanding_amount') }}.</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, your invoice {{ doc.name }} for {{ doc.get_formatted('grand_total') }} is ready. Outstanding: {{ doc.get_formatted('outstanding_amount') }}.</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Prescription Ready",
+  "subject": "Your prescription is ready",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, the prescription from your visit on {{ frappe.utils.format_date(doc.encounter_date) }} is ready. You can view it in the patient portal: {{ portal_url }}</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, the prescription from your visit on {{ frappe.utils.format_date(doc.encounter_date) }} is ready. You can view it in the patient portal: {{ portal_url }}</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Follow-up Due",
+  "subject": "Follow-up due tomorrow",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, your follow-up with {{ doc.practitioner_name }} is due on {{ frappe.utils.format_date(doc.follow_up_date) }}. Reply or call us to book.</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, your follow-up with {{ doc.practitioner_name }} is due on {{ frappe.utils.format_date(doc.follow_up_date) }}. Reply or call us to book.</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Email Template",
+  "name": "Clinic Lab Result Ready",
+  "subject": "Lab result ready: {{ doc.test_template }}",
+  "use_html": 1,
+  "response_html": "<p>Hello {{ patient.first_name }}, your {{ doc.test_template }} result has been verified and is available in the patient portal: {{ portal_url }}</p><p>{{ clinic_name }}</p>",
+  "response": "<p>Hello {{ patient.first_name }}, your {{ doc.test_template }} result has been verified and is available in the patient portal: {{ portal_url }}</p><p>{{ clinic_name }}</p>",
+  "modified": "2026-11-26 10:00:00.000000"
+ }
+]

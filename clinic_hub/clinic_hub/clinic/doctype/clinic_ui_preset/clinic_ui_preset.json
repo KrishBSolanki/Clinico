@@ -1,0 +1,241 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:preset_name",
+ "creation": "2026-11-26 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "preset_name",
+  "description",
+  "is_active",
+  "scope",
+  "branch",
+  "role",
+  "cb1",
+  "version_number",
+  "activate_on",
+  "created_by",
+  "sb_tokens",
+  "theme_tokens",
+  "layout_options",
+  "sb_brand",
+  "clinic_name",
+  "logo_light",
+  "logo_dark",
+  "cb_brand",
+  "favicon",
+  "hero_image",
+  "print_header_image",
+  "sb_widgets",
+  "widgets",
+  "sb_labels",
+  "label_overrides",
+  "visibility_rules",
+  "status_styles"
+ ],
+ "fields": [
+  {
+   "fieldname": "preset_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Preset Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Is Active"
+  },
+  {
+   "default": "Global",
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Scope",
+   "options": "Global\nBranch\nRole",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.scope=='Branch'",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "mandatory_depends_on": "eval:doc.scope=='Branch'",
+   "options": "Branch"
+  },
+  {
+   "depends_on": "eval:doc.scope=='Role'",
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "label": "Role",
+   "mandatory_depends_on": "eval:doc.scope=='Role'",
+   "options": "Role"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "version_number",
+   "fieldtype": "Int",
+   "label": "Version Number",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "activate_on",
+   "fieldtype": "Date",
+   "label": "Scheduled Activation",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Created By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_tokens",
+   "fieldtype": "Section Break",
+   "label": "Theme Tokens"
+  },
+  {
+   "description": "Validated tokens: light, dark, typography, shape. See docs/UI_CONFIG.md",
+   "fieldname": "theme_tokens",
+   "fieldtype": "JSON",
+   "label": "Theme Tokens"
+  },
+  {
+   "fieldname": "layout_options",
+   "fieldtype": "JSON",
+   "label": "Layout Options"
+  },
+  {
+   "fieldname": "sb_brand",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "clinic_name",
+   "fieldtype": "Data",
+   "label": "Clinic Name"
+  },
+  {
+   "fieldname": "logo_light",
+   "fieldtype": "Attach Image",
+   "label": "Logo Light"
+  },
+  {
+   "fieldname": "logo_dark",
+   "fieldtype": "Attach Image",
+   "label": "Logo Dark"
+  },
+  {
+   "fieldname": "cb_brand",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "favicon",
+   "fieldtype": "Attach Image",
+   "label": "Favicon"
+  },
+  {
+   "fieldname": "hero_image",
+   "fieldtype": "Attach Image",
+   "label": "Hero Image"
+  },
+  {
+   "fieldname": "print_header_image",
+   "fieldtype": "Attach Image",
+   "label": "Print Header Image"
+  },
+  {
+   "fieldname": "sb_widgets",
+   "fieldtype": "Section Break",
+   "label": "Dashboard Widgets"
+  },
+  {
+   "fieldname": "widgets",
+   "fieldtype": "Table",
+   "label": "Widgets",
+   "options": "Clinic UI Widget"
+  },
+  {
+   "fieldname": "sb_labels",
+   "fieldtype": "Section Break",
+   "label": "Labels & Visibility"
+  },
+  {
+   "fieldname": "label_overrides",
+   "fieldtype": "Table",
+   "label": "Label Overrides",
+   "options": "Clinic UI Label Override"
+  },
+  {
+   "fieldname": "visibility_rules",
+   "fieldtype": "Table",
+   "label": "Visibility Rules",
+   "options": "Clinic UI Visibility Rule"
+  },
+  {
+   "fieldname": "status_styles",
+   "fieldtype": "Table",
+   "label": "Status Styles",
+   "options": "Clinic UI Status Style"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic",
+ "name": "Clinic UI Preset",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Admin",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "scope",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

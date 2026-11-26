@@ -1,0 +1,493 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-26 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "patient",
+  "patient_name",
+  "practitioner",
+  "practitioner_name",
+  "department",
+  "service",
+  "cb1",
+  "appointment_date",
+  "start_time",
+  "end_time",
+  "duration",
+  "status",
+  "mode",
+  "source",
+  "sb_place",
+  "branch",
+  "room",
+  "company",
+  "cb2",
+  "token_number",
+  "queue_token",
+  "video_link",
+  "sb_reason",
+  "reason",
+  "is_follow_up",
+  "follow_up_of",
+  "fee_amount",
+  "package_usage",
+  "sb_billing",
+  "sales_invoice",
+  "invoice_status",
+  "outstanding_amount",
+  "cb3",
+  "credit_note",
+  "cancellation_fee_invoice",
+  "payout_entry",
+  "sb_cancel",
+  "cancellation_reason",
+  "cancelled_at",
+  "sb_links",
+  "encounter",
+  "event",
+  "link_flags",
+  "cb4",
+  "slot_key",
+  "overbook_index",
+  "sb_hist",
+  "reschedule_history"
+ ],
+ "fields": [
+  {
+   "default": "CA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 0,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CA-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Patient",
+   "options": "Clinic Patient",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "patient.full_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Practitioner",
+   "options": "Clinic Practitioner",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "practitioner.practitioner_name",
+   "fieldname": "practitioner_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Practitioner Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "practitioner.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Clinic Department",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "Clinic Service"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "appointment_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Appointment Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "label": "End Time"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Int",
+   "label": "Duration (min)"
+  },
+  {
+   "default": "Scheduled",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Scheduled\nConfirmed\nChecked In\nIn Consultation\nCompleted\nCancelled\nNo Show",
+   "search_index": 1
+  },
+  {
+   "default": "In Clinic",
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "In Clinic\nWalk-in\nVideo"
+  },
+  {
+   "default": "Reception",
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Reception\nPortal\nPhone\nPublic\nAPI"
+  },
+  {
+   "fieldname": "sb_place",
+   "fieldtype": "Section Break",
+   "label": "Place & Queue"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Room",
+   "options": "Clinic Room"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "token_number",
+   "fieldtype": "Int",
+   "label": "Token Number",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "queue_token",
+   "fieldtype": "Link",
+   "label": "Queue Token",
+   "no_copy": 1,
+   "options": "Clinic Queue Token",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.mode=='Video'",
+   "fieldname": "video_link",
+   "fieldtype": "Data",
+   "label": "Video Link",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_reason",
+   "fieldtype": "Section Break",
+   "label": "Visit"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "is_follow_up",
+   "fieldtype": "Check",
+   "label": "Is Follow Up",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "follow_up_of",
+   "fieldtype": "Link",
+   "label": "Follow Up Of",
+   "no_copy": 1,
+   "options": "Clinic Appointment"
+  },
+  {
+   "fieldname": "fee_amount",
+   "fieldtype": "Currency",
+   "label": "Fee Amount",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "package_usage",
+   "fieldtype": "Link",
+   "label": "Package Usage",
+   "no_copy": 1,
+   "options": "Clinic Package Usage"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_billing",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoice_status",
+   "fieldtype": "Data",
+   "label": "Invoice Status",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding Amount",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_note",
+   "fieldtype": "Link",
+   "label": "Credit Note",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancellation_fee_invoice",
+   "fieldtype": "Link",
+   "label": "Cancellation Fee Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payout_entry",
+   "fieldtype": "Link",
+   "label": "Payout Entry",
+   "no_copy": 1,
+   "options": "Clinic Payout Entry",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:['Cancelled','No Show'].includes(doc.status)",
+   "fieldname": "sb_cancel",
+   "fieldtype": "Section Break",
+   "label": "Cancellation"
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cancelled_at",
+   "fieldtype": "Datetime",
+   "label": "Cancelled At",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_links",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "encounter",
+   "fieldtype": "Link",
+   "label": "Encounter",
+   "no_copy": 1,
+   "options": "Clinic Encounter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "label": "Event",
+   "no_copy": 1,
+   "options": "Event",
+   "read_only": 1
+  },
+  {
+   "fieldname": "link_flags",
+   "fieldtype": "Small Text",
+   "label": "Link Flags",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slot_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Slot Key",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "overbook_index",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Overbook Index",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_hist",
+   "fieldtype": "Section Break",
+   "label": "Reschedule History"
+  },
+  {
+   "fieldname": "reschedule_history",
+   "fieldtype": "Table",
+   "label": "Reschedule History",
+   "no_copy": 1,
+   "options": "Clinic Reschedule Log",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic",
+ "name": "Clinic Appointment",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Receptionist",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Doctor",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nurse",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Accountant"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lab Technician"
+  },
+  {
+   "if_owner": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Portal User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "patient_name,practitioner_name,appointment_date,status",
+ "sort_field": "appointment_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "patient_name",
+ "track_changes": 1
+}

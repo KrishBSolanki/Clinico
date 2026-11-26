@@ -1,0 +1,329 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-26 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "appointment",
+  "patient",
+  "patient_name",
+  "cb1",
+  "practitioner",
+  "practitioner_name",
+  "encounter_date",
+  "status",
+  "company",
+  "branch",
+  "sb_vitals",
+  "vitals",
+  "sb_notes",
+  "complaints",
+  "examination_notes",
+  "sb_dx",
+  "diagnosis_template",
+  "diagnoses",
+  "sb_rx",
+  "prescription_template",
+  "prescriptions",
+  "sb_inv",
+  "investigations",
+  "procedures",
+  "sb_att",
+  "attachments",
+  "sb_fu",
+  "follow_up_date",
+  "follow_up_notes",
+  "cb_cert",
+  "certificate_from",
+  "certificate_to",
+  "certificate_remarks"
+ ],
+ "fields": [
+  {
+   "default": "CE-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 0,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CE-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "appointment",
+   "fieldtype": "Link",
+   "label": "Appointment",
+   "options": "Clinic Appointment",
+   "search_index": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Patient",
+   "options": "Clinic Patient",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "patient.full_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "practitioner",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Practitioner",
+   "options": "Clinic Practitioner",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "practitioner.practitioner_name",
+   "fieldname": "practitioner_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Practitioner Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "encounter_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Encounter Date",
+   "reqd": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Open\nCompleted"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "sb_vitals",
+   "fieldtype": "Section Break",
+   "label": "Vitals"
+  },
+  {
+   "fieldname": "vitals",
+   "fieldtype": "Table",
+   "label": "Vitals",
+   "options": "Clinic Vital Sign"
+  },
+  {
+   "fieldname": "sb_notes",
+   "fieldtype": "Section Break",
+   "label": "Complaints & Examination"
+  },
+  {
+   "fieldname": "complaints",
+   "fieldtype": "Small Text",
+   "label": "Complaints"
+  },
+  {
+   "fieldname": "examination_notes",
+   "fieldtype": "Text",
+   "label": "Examination Notes"
+  },
+  {
+   "fieldname": "sb_dx",
+   "fieldtype": "Section Break",
+   "label": "Diagnosis"
+  },
+  {
+   "fieldname": "diagnosis_template",
+   "fieldtype": "Link",
+   "label": "Diagnosis Template",
+   "options": "Clinic Diagnosis Template"
+  },
+  {
+   "fieldname": "diagnoses",
+   "fieldtype": "Table",
+   "label": "Diagnoses",
+   "options": "Clinic Encounter Diagnosis"
+  },
+  {
+   "fieldname": "sb_rx",
+   "fieldtype": "Section Break",
+   "label": "Prescription"
+  },
+  {
+   "fieldname": "prescription_template",
+   "fieldtype": "Link",
+   "label": "Prescription Template",
+   "options": "Clinic Prescription Template"
+  },
+  {
+   "fieldname": "prescriptions",
+   "fieldtype": "Table",
+   "label": "Prescriptions",
+   "options": "Clinic Prescription Item"
+  },
+  {
+   "fieldname": "sb_inv",
+   "fieldtype": "Section Break",
+   "label": "Investigations & Procedures"
+  },
+  {
+   "fieldname": "investigations",
+   "fieldtype": "Table",
+   "label": "Investigations",
+   "options": "Clinic Investigation Order"
+  },
+  {
+   "fieldname": "procedures",
+   "fieldtype": "Table",
+   "label": "Procedures",
+   "options": "Clinic Encounter Procedure"
+  },
+  {
+   "fieldname": "sb_att",
+   "fieldtype": "Section Break",
+   "label": "Attachments"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Attachments",
+   "options": "Clinic Encounter Attachment"
+  },
+  {
+   "fieldname": "sb_fu",
+   "fieldtype": "Section Break",
+   "label": "Follow-up & Certificate"
+  },
+  {
+   "fieldname": "follow_up_date",
+   "fieldtype": "Date",
+   "label": "Follow Up Date"
+  },
+  {
+   "fieldname": "follow_up_notes",
+   "fieldtype": "Small Text",
+   "label": "Follow Up Notes"
+  },
+  {
+   "fieldname": "cb_cert",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certificate_from",
+   "fieldtype": "Date",
+   "label": "Certificate From"
+  },
+  {
+   "fieldname": "certificate_to",
+   "fieldtype": "Date",
+   "label": "Certificate To"
+  },
+  {
+   "fieldname": "certificate_remarks",
+   "fieldtype": "Small Text",
+   "label": "Certificate Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-26 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic",
+ "name": "Clinic Encounter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Doctor",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nurse",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Lab Technician"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pharmacist"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "patient_name,practitioner_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "patient_name",
+ "track_changes": 1
+}

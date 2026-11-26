@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "tokens": {
+    "light": {
+      "primary": "#0F6B63",
+      "secondary": "#3F4A5A",
+      "accent": "#B4471C",
+      "background": "#F6F5F1",
+      "surface": "#FFFFFF",
+      "text": "#1B1A17",
+      "muted": "#5E5A53",
+      "border": "#E3E0D8",
+      "success": "#1F7A3D",
+      "warning": "#9A5B00",
+      "danger": "#B42318",
+      "info": "#1F5FBF"
+    },
+    "dark": {
+      "primary": "#4FD1C0",
+      "secondary": "#C4CCD8",
+      "accent": "#F59E6B",
+      "background": "#121211",
+      "surface": "#1C1C1A",
+      "text": "#F2F1ED",
+      "muted": "#A9A59C",
+      "border": "#34332F",
+      "success": "#5DD68A",
+      "warning": "#F5C04E",
+      "danger": "#F58A80",
+      "info": "#83B4FF"
+    }
+  },
+  "typography": {
+    "heading_font": "transitional",
+    "body_font": "humanist",
+    "base_size": 15,
+    "scale": 1.2,
+    "weight_regular": 400,
+    "weight_medium": 500,
+    "weight_bold": 650
+  },
+  "shape": {
+    "radius": 10,
+    "border_width": 1,
+    "shadow": "sm",
+    "density": "comfortable"
+  },
+  "layout": {
+    "nav_style": "rail",
+    "sidebar_default": "expanded",
+    "dashboard_columns": 3,
+    "landing": {
+      "Clinic Admin": "/",
+      "Receptionist": "/reception",
+      "Nurse": "/reception",
+      "Doctor": "/consult",
+      "Lab Technician": "/lab",
+      "Pharmacist": "/pharmacy",
+      "Clinic Accountant": "/billing",
+      "Clinic Portal User": "/portal"
+    }
+  },
+  "branding": {
+    "clinic_name": "Clinic Hub",
+    "logo_light": null,
+    "logo_dark": null,
+    "favicon": null,
+    "hero_image": null,
+    "print_header_image": null
+  },
+  "widgets": [
+    { "widget": "appointments_today", "enabled": true, "position": 1, "width": 1, "height": 1, "roles": [] },
+    { "widget": "queue", "enabled": true, "position": 2, "width": 1, "height": 2, "roles": [] },
+    { "widget": "revenue", "enabled": true, "position": 3, "width": 1, "height": 1, "roles": ["Clinic Admin", "Clinic Accountant"] },
+    { "widget": "no_show_rate", "enabled": true, "position": 4, "width": 1, "height": 1, "roles": ["Clinic Admin", "Receptionist"] },
+    { "widget": "upcoming", "enabled": true, "position": 5, "width": 2, "height": 2, "roles": [] },
+    { "widget": "outstanding", "enabled": true, "position": 6, "width": 1, "height": 1, "roles": ["Clinic Admin", "Clinic Accountant", "Receptionist"] },
+    { "widget": "low_stock", "enabled": true, "position": 7, "width": 1, "height": 1, "roles": ["Clinic Admin", "Pharmacist"] },
+    { "widget": "near_expiry", "enabled": true, "position": 8, "width": 1, "height": 1, "roles": ["Clinic Admin", "Pharmacist"] },
+    { "widget": "lab_pending", "enabled": true, "position": 9, "width": 1, "height": 1, "roles": ["Clinic Admin", "Lab Technician", "Doctor"] },
+    { "widget": "new_patients", "enabled": true, "position": 10, "width": 1, "height": 1, "roles": ["Clinic Admin"] },
+    { "widget": "utilisation", "enabled": true, "position": 11, "width": 2, "height": 1, "roles": ["Clinic Admin"] }
+  ],
+  "labels": {},
+  "hidden": { "menu": [], "field": [], "action": [] },
+  "status_styles": {
+    "Scheduled": { "color": "#5B5BD6", "style": "soft" },
+    "Confirmed": { "color": "#1F5FBF", "style": "soft" },
+    "Checked In": { "color": "#9A5B00", "style": "soft" },
+    "In Consultation": { "color": "#0F6B63", "style": "solid" },
+    "Completed": { "color": "#1F7A3D", "style": "soft" },
+    "Cancelled": { "color": "#5E5A53", "style": "outline" },
+    "No Show": { "color": "#B42318", "style": "outline" }
+  },
+  "user": { "color_mode": "system", "density": null },
+  "settings": { "allow_user_dark_mode": true, "allow_user_density": true, "maintenance_banner": "" },
+  "fonts": []
+}

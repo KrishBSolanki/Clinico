@@ -1,0 +1,51 @@
+[
+ {
+  "doctype": "Workflow State",
+  "name": "Scheduled",
+  "workflow_state_name": "Scheduled",
+  "style": "Primary",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Confirmed",
+  "workflow_state_name": "Confirmed",
+  "style": "Info",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Checked In",
+  "workflow_state_name": "Checked In",
+  "style": "Warning",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "In Consultation",
+  "workflow_state_name": "In Consultation",
+  "style": "Primary",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Completed",
+  "workflow_state_name": "Completed",
+  "style": "Success",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "Cancelled",
+  "workflow_state_name": "Cancelled",
+  "style": "Inverse",
+  "modified": "2026-11-26 10:00:00.000000"
+ },
+ {
+  "doctype": "Workflow State",
+  "name": "No Show",
+  "workflow_state_name": "No Show",
+  "style": "Danger",
+  "modified": "2026-11-26 10:00:00.000000"
+ }
+]
